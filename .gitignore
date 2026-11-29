@@ -21,3 +21,5 @@ xspecfem2D
 # TauP models, rebuilt from the run tables by the plot scripts
 *.npz
 .tvel
+# coarse meshes used to draw the element edges in poster Fig 6
+poster_figures/mesh_m2/
