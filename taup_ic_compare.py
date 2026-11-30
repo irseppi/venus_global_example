@@ -30,7 +30,7 @@ RUNS = {"solid": f"runs/venus_IC2500_{PERIOD}/air_icsolid",
         "liquid": f"runs/venus_V1Tc_{PERIOD}/air_V1Tc"}
 NAMES = {"solid": "V5-Th_IC2500", "liquid": "V1-Tc"}
 EVENT_DEPTH_KM = 10.0
-PHASES = ["P", "PKiKP", "PKIKP", "S", "SKIKS"]
+PHASES = ["P", "PKiKP", "PKIKP", "S", "SKIKS", "PKP"]  # only the ones that reach the inner core
 SPACING = 5.0                    # degrees between traces on the y axis
 TAUP_DIR = "taup_models"
 FIGURE = f"ic_compare_{PERIOD}.png"
@@ -158,7 +158,7 @@ def main():
         print("no seismograms found")
         return
 
-    colors = {"P": "#1f77b4", "PKiKP": "#ff7f0e", "PKIKP": "#2ca02c",
+    colors = {"P": "#1f77b4", "PKiKP": "#ff7f0e", "PKIKP": "#2ca02c", "PKP": "#c727d6",
               "S": "#9467bd", "SKIKS": "#17becf"}
     style = {"solid": dict(color="r", ls="-"),
              "liquid": dict(color="k", ls="--")}

@@ -23,7 +23,7 @@ DISTANCES = [10, 60, 175]        # degrees
 # P and S, then every single-pass phase that reaches the inner core:
 # i = reflection off the ICB, I = P leg and J = S leg in the inner core;
 # those that do not exist at a distance are left out
-PHASES = ["P", "S",
+PHASES = ["P", "S", "PKP", "SKS",
           "PKiKP", "PKIKP", "PKIIKP", "PKJKP",
           "SKiKS", "SKIKS", "SKIIKS", "SKJKS",
           "PKiKS", "PKIKS", "PKJKS",

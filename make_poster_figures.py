@@ -76,6 +76,10 @@ def fig2_models():
               dict(color="k", ls="--", lw=1.5)]
     fig, axes = plt.subplots(1, 3, figsize=(6.1, 3.5), sharey=True)
     for (label, case_dir), style in zip(pim.RUNS.items(), styles):
+        if label == "Liquid Inner Core":
+            label = "Liquid core"
+        else:
+            label = "Solid inner core"
         r, vp, vs, rho = pim.read_model(case_dir)
         for ax, v in zip(axes, (vp, vs, rho)):
             ax.plot(v, r, label=label, **style)
@@ -101,7 +105,7 @@ def fig3_record_section(traces, models):
     :param models: {'solid'/'liquid': TauPyModel}
     """
     colors = {"P": "#1f77b4", "PKiKP": "#ff7f0e", "PKIKP": "#2ca02c",
-              "S": "#9467bd", "SKIKS": "#17becf"}
+              "PKP": "#c727d6", "S": "#9467bd", "SKIKS": "#17becf"}
     dists = sorted(set(traces["solid"]) | set(traces["liquid"]))
     half = 0.4 * tic.SPACING
     fig, ax = plt.subplots(figsize=(7.9, 5.4))
@@ -124,7 +128,7 @@ def fig3_record_section(traces, models):
                           label=None if ph in labeled else ph)
                 labeled.add(ph)
     ax.plot([], [], label="Solid inner core", **SOLID_STYLE)
-    ax.plot([], [], label="Liquid inner core", **LIQUID_STYLE)
+    ax.plot([], [], label="Liquid core", **LIQUID_STYLE)
     ax.set_xlabel("Time (s)")
     ax.set_ylabel("Distance from source (degrees)")
     ax.text(1.005, 1.0, "peak\n(m/s)", transform=ax.transAxes,
@@ -294,7 +298,7 @@ def fig6_density_disk():
                         textcoords="data")
     ax.text(-0.5 * r_g, 1.25 * r_g, "Solid inner core", ha="center",
             fontsize=10)
-    ax.text(0.5 * r_g, 1.25 * r_g, "Liquid inner core", ha="center",
+    ax.text(0.5 * r_g, 1.25 * r_g, "Liquid core", ha="center",
             fontsize=10)
     ax.set_aspect("equal")
     lim = 1.12 * r_g
